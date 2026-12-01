@@ -3,12 +3,11 @@
 Verifica: redirección sin auth, GET con auth, POST válido,
           POST inválido, borrado con redirect.
 
+Los usuarios de prueba son superusuarios para que los permisos
+agregados en W09 (RBAC) no bloqueen estos tests de W08.
+
 Ejecutar con:
     python manage.py test tests.test_w08_escritura --verbosity=2
-
-Resultado esperado:
-    Ran 12 tests in X.XXXs
-    OK
 """
 from decimal import Decimal
 
@@ -26,7 +25,7 @@ class ProductoEscrituraTest(TestCase):
     """Tests de CreateView, UpdateView y DeleteView de Producto."""
 
     def setUp(self):
-        self.user = User.objects.create_user(
+        self.user = User.objects.create_superuser(
             'testuser', password='testpass123'
         )
         self.cat  = Categoria.objects.create(nombre='Cat Test')
@@ -88,9 +87,10 @@ class ProductoEscrituraTest(TestCase):
         r = self.client.post(reverse('productos:crear'), datos)
         self.assertEqual(r.status_code, 200)
         self.assertFormError(r, 'form', 'precio', [
-    'Asegúrese de que este valor sea mayor o igual a 0.00.',
-    'El precio no puede ser negativo. Valor recibido: -100.00',
-])
+            'Asegúrese de que este valor sea mayor o igual a 0.00.',
+            'El precio no puede ser negativo. Valor recibido: -100.00',
+        ])
+
     def test_delete_elimina_producto(self):
         """POST /productos/<id>/eliminar/ → borra el producto y redirige."""
         self.client.force_login(self.user)
@@ -106,7 +106,7 @@ class ClienteEscrituraTest(TestCase):
     """Tests de CreateView de Cliente."""
 
     def setUp(self):
-        self.user = User.objects.create_user('userC', password='pass')
+        self.user = User.objects.create_superuser('userC', password='pass')
 
     def test_crear_cliente_sin_auth_redirige(self):
         r = self.client.get(reverse('clientes:crear'))
@@ -142,7 +142,7 @@ class ProveedorEscrituraTest(TestCase):
     """Tests de CreateView y DeleteView de Proveedor."""
 
     def setUp(self):
-        self.user = User.objects.create_user('userP', password='pass')
+        self.user = User.objects.create_superuser('userP', password='pass')
         self.prov = Proveedor.objects.create(
             nombre='Prov Test', correo='prov@test.com'
         )
@@ -166,7 +166,7 @@ class VentaEscrituraTest(TestCase):
     """Tests de crear_venta y VentaDeleteView."""
 
     def setUp(self):
-        self.user = User.objects.create_user('userV', password='pass')
+        self.user = User.objects.create_superuser('userV', password='pass')
         cat       = Categoria.objects.create(nombre='Cat')
         self.prod = Producto.objects.create(
             nombre='P', precio=Decimal('100.00'), stock=5, categoria=cat
