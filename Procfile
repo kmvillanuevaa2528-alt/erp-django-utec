@@ -1,0 +1,9 @@
+web:
+gunicorn
+core.wsgi:
+aplicacion.
+2
+--timeout
+120
+--log-file
+-
