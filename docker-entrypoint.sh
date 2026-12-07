@@ -4,6 +4,9 @@ set -e
 echo "==> [entrypoint] Ejecutando migraciones de base de datos..."
 python manage.py migrate --noinput
 
+echo "==> [entrypoint] Creando superusuario si no existe..."
+python manage.py shell -c "from django.contrib.auth import get_user_model; User = get_user_model(); User.objects.filter(username='admin').exists() or User.objects.create_superuser('admin', 'admin@utec.edu.mx', 'Admin12345!')"
+
 echo "==> [entrypoint] Recolectando archivos estáticos..."
 python manage.py collectstatic --noinput --clear
 
