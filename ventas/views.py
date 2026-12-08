@@ -13,6 +13,15 @@ from django.views.generic import DeleteView, DetailView, ListView
 from configuracion.models import ConfiguracionERP
 from .forms import DetalleVentaForm, VentaForm
 from .models import Venta
+import io
+from django.shortcuts import get_object_or_404
+from django.http import HttpResponse
+from django.contrib.auth.decorators import login_required
+from django.template.loader import render_to_string
+from xhtml2pdf import pisa
+
+from .models import Venta
+from configuracion.models import ConfiguracionERP
 
 
 @login_required
@@ -40,40 +49,33 @@ def crear_venta(request):
     })
 
 
-@login_required
-def venta_pdf(request, venta_id: int) -> HttpResponse:
-    """Genera y descarga la factura de una venta en formato PDF con WeasyPrint."""
-    import weasyprint
 
+@login_required
+def venta_pdf(request, venta_id: int):
+    """Genera y descarga la factura de una venta en formato PDF."""
     venta = get_object_or_404(
         Venta.objects
         .select_related('cliente')
-        .prefetch_related('detalles__producto__categoria'),
+        .prefetch_related('detalles__producto'),
         pk=venta_id
     )
-
     config = ConfiguracionERP.get_instance()
+    
     context = {
         'venta': venta,
         'config': config,
-        'hoy': date.today(),
     }
 
-    html_string = render_to_string(
-        'ventas/factura_pdf.html',
-        context,
-        request=request
-    )
+    html_string = render_to_string('ventas/factura_pdf.html', context)
+    buffer = io.BytesIO()
 
-    pdf_bytes = weasyprint.HTML(
-        string=html_string,
-        base_url=request.build_absolute_uri('/'),
-    ).write_pdf()
+    pisa_status = pisa.CreatePDF(html_string, dest=buffer)
+    if pisa_status.err:
+        return HttpResponse('Error al generar el PDF de la factura', status=500)
 
-    response = HttpResponse(pdf_bytes, content_type='application/pdf')
-    response['Content-Disposition'] = (
-        f'attachment; filename="factura_{venta.pk:05d}.pdf"'
-    )
+    buffer.seek(0)
+    response = HttpResponse(buffer.read(), content_type='application/pdf')
+    response['Content-Disposition'] = f'attachment; filename="factura_{venta.pk:05d}.pdf"'
     return response
 
 
