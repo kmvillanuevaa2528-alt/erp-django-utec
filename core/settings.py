@@ -238,4 +238,4 @@ ACCOUNT_SESSION_REMEMBER       = True           # recordar sesión
 # LOGIN_URL y LOGIN_REDIRECT_URL ya definidos en W01:
 # LOGIN_URL           = '/accounts/login/'
 # LOGIN_REDIRECT_URL  = '/productos/'
-LOGOUT_REDIRECT_URL = '/'esto es lo que tengo en setting.py
+LOGOUT_REDIRECT_URL = '/'
