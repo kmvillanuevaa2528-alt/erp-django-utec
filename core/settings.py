@@ -92,7 +92,15 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # STATICFILES_DIRS ≠ STATIC_ROOT (error frecuente)
 STATICFILES_DIRS = [BASE_DIR / 'static']  # fuentes adicionales
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 # ── Archivos media ────────────────────────────────────────────────────────
 MEDIA_URL  = '/media/'
@@ -215,7 +223,10 @@ JAZZMIN_UI_TWEAKS = {
         'success':   'btn-success',
     },
 }
-CSRF_TRUSTED_ORIGINS = ['https://erp-django-utec-2-lfz0.onrender.com']
+CSRF_TRUSTED_ORIGINS = [
+    'https://erp-django-utec-ib9f.onrender.com',
+    'https://erp-django-utec-2-lfz0.onrender.com',
+]
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 # ── DJANGO SITES (requerido por allauth) ──────────────────────────────────
 SITE_ID = 1
