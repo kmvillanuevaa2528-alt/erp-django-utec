@@ -1,39 +1,42 @@
-# Dockerfile
-# Imagen base: Python 3.11 mínima (slim = sin paquetes innecesarios)
-FROM python:3.11-slim
+FROM python:3.11-slim-bookworm AS base
 
-# Variables de entorno para Python en contenedor
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PORT=8000
+    PYTHONUNBUFFERED=1
 
-# Directorio de trabajo dentro del contenedor
-WORKDIR /app
+FROM base AS system-deps
 
-# Instalar dependencias del sistema necesarias para psycopg2
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libpq-dev gcc \
-    && rm -rf /var/lib/apt/lists/*
+    libpango-1.0-0 \
+    libpangoft2-1.0-0 \
+    libpangocairo-1.0-0 \
+    libcairo2 \
+    libcairo-gobject2 \
+    libgdk-pixbuf-2.0-0 \
+    libffi-dev \
+    shared-mime-info \
+    fonts-liberation \
+    fonts-dejavu-core \
+    libjpeg62-turbo-dev \
+    libpng-dev \
+    libwebp-dev \
+    zlib1g-dev \
+    libpq-dev \
+    gcc \
+    curl \
+ && rm -rf /var/lib/apt/lists/*
 
-# Copiar e instalar dependencias Python primero (aprovecha caché de Docker)
+FROM system-deps AS python-deps
+
+WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -r requirements.txt
+RUN pip install --upgrade pip \
+ && pip install --no-cache-dir -r requirements.txt
 
-# Copiar el código fuente
+FROM python-deps AS app
+
+WORKDIR /app
 COPY . .
+RUN chmod +x docker-entrypoint.sh
 
-# Recolectar archivos estáticos durante el build
-RUN python manage.py collectstatic --no-input \
-    --settings=core.settings \
-    || echo "collectstatic con settings base"
-
-# Exponer el puerto
-EXPOSE $PORT
-
-# Comando por defecto: iniciar Gunicorn
-CMD gunicorn core.wsgi \
-    --bind 0.0.0.0:$PORT \
-    --workers 2 \
-    --timeout 120 \
-    --log-file -
+RUN chmod +x /app/docker-entrypoint.sh
+ENTRYPOINT ["/app/docker-entrypoint.sh"]

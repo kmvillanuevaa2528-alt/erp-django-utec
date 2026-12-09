@@ -24,3 +24,5 @@ media/
 # Sistema operativo
 Thumbs.db
 .DS_Store
+env_erp/
+staticfiles/
