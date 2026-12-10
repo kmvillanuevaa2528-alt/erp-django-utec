@@ -1,10 +1,9 @@
-
-name: Reporte diario de ventas
+name: Reporte diario de ventas KENI
 
 on:
   schedule:
-    - cron: '57 18 * * *'
-      timezone: "America/Mexico_City"
+    # 08:00 America/Mexico_City (UTC-6)
+    - cron: '0 14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,18 +13,18 @@ jobs:
   enviar-reporte:
     runs-on: ubuntu-latest
     steps:
-      - name: Enviar reporte de ventas
+      - name: Enviar reporte diario a KENI Peluches
         env:
           REPORTE_DIARIO_TOKEN: ${{ secrets.REPORTE_DIARIO_TOKEN }}
         run: |
           set -euo pipefail
           if [[ -z "$REPORTE_DIARIO_TOKEN" ]]; then
-            echo "Falta configurar REPORTE_DIARIO_TOKEN."
+            echo "Falta configurar el secreto REPORTE_DIARIO_TOKEN en GitHub."
             exit 1
           fi
-          curl --fail --silent --show-error --max-time 60 \
+          curl --fail --silent --show-error --max-time 90 \
             --retry 2 --retry-delay 10 \
             --request POST \
             --header "Authorization: Bearer $REPORTE_DIARIO_TOKEN" \
             --header "Content-Type: application/json" \
-            https://django-w4le.onrender.com/api/interno/reporte-diario/
+            https://erp-django-utec-ib9f.onrender.com/api/interno/reporte-diario/
