@@ -16,10 +16,10 @@ class Proveedor(models.Model):
     """
 
     nombre   = models.CharField(
-        max_length=150, verbose_name='Nombre del proveedor'
+        max_length=150, verbose_name='Nombre'
     )
     contacto = models.CharField(
-        max_length=100, blank=True, verbose_name='Representante o contacto comercial'
+        max_length=100, blank=True, verbose_name='Persona de contacto'
     )
     correo   = models.EmailField(
         unique=True, verbose_name='Correo electrónico'
@@ -28,10 +28,10 @@ class Proveedor(models.Model):
         max_length=20, blank=True, verbose_name='Teléfono'
     )
     activo   = models.BooleanField(
-        default=True, verbose_name='Proveedor activo'
+        default=True, verbose_name='Activo'
     )
     creado   = models.DateTimeField(
-        auto_now_add=True, verbose_name='Fecha de alta del proveedor'
+        auto_now_add=True, verbose_name='Fecha de registro'
     )
 
     class Meta:
