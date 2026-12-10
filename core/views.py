@@ -115,3 +115,28 @@ def ejecutar_reporte_diario(request):
     except Exception:
         logger_reporte.exception("Error ejecutando reporte diario desde GitHub Actions")
         return JsonResponse({"error": "Error al generar el reporte"}, status=500)
+
+
+@csrf_exempt
+@require_POST
+def ejecutar_resumen_stock_diario(request):
+    """Ejecuta el resumen diario de inventario desde GitHub Actions."""
+    token_configurado = getattr(settings, "REPORTE_DIARIO_TOKEN", "")
+    if not token_configurado:
+        return JsonResponse({"error": "Servicio no configurado"}, status=503)
+
+    autorizacion = request.headers.get("Authorization", "")
+    token_recibido = autorizacion.removeprefix("Bearer ").strip()
+    if not secrets.compare_digest(
+        token_recibido.encode("utf-8"),
+        token_configurado.encode("utf-8"),
+    ):
+        return JsonResponse({"error": "No autorizado"}, status=403)
+
+    try:
+        from ventas.tasks import resumen_stock_diario
+        resultado = resumen_stock_diario.run()
+        return JsonResponse({"ok": True, "resultado": str(resultado)})
+    except Exception:
+        logger_reporte.exception("Error ejecutando resumen diario de inventario")
+        return JsonResponse({"error": "Error al generar el resumen"}, status=500)
