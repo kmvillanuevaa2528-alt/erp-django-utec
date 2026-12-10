@@ -94,8 +94,10 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # STATICFILES_DIRS ≠ STATIC_ROOT (error frecuente)
 STATICFILES_DIRS = [BASE_DIR / 'static']  # fuentes adicionales
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+}
 # ── Archivos media ────────────────────────────────────────────────────────
 MEDIA_URL  = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
