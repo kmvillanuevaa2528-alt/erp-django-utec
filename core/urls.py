@@ -91,3 +91,12 @@ urlpatterns += [_path('cron/reporte-diario/', _cron_reporte_diario)]
 
 from ventas.views import cron_reporte_programado as _cron_reporte_programado
 urlpatterns += [_path('cron/reporte-programado/', _cron_reporte_programado)]
+
+# Endpoint protegido para el resumen diario de inventario
+urlpatterns += [
+    path(
+        'api/interno/resumen-stock-diario/',
+        views.ejecutar_resumen_stock_diario,
+        name='ejecutar_resumen_stock_diario',
+    ),
+]
