@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Venta #{{ venta.pk }}{% endblock %}
+{% block title %}Compra de peluches #{{ venta.pk }}{% endblock %}
 {% block nav_ventas %}active{% endblock %}
 
 {% block content %}
 <div class="erp-page-title">
-    <h2>💰 Venta #{{ venta.pk }}</h2>
+    <h2>🧸 Compra de peluches · Folio #{{ venta.pk }}</h2>
 <p style="margin:12px 0;"><a href="{% url 'ventas:pdf' venta.pk %}" style="display:inline-block;background:#5E0B0B;color:#F6E7C1;border:2px solid #C9A227;padding:6px 14px;border-radius:6px;font-style:italic;text-decoration:none;">Crear PDF de la factura</a></p>
 
     {% if user.is_authenticated %}
@@ -14,24 +14,24 @@
 </div>
 
 <div class="erp-card">
-    <div class="erp-card-header">Encabezado</div>
+    <div class="erp-card-header">Datos de la compra</div>
     <dl class="row" style="margin:0;">
         <dt class="col-sm-3">Cliente</dt>
         <dd class="col-sm-9">
             <a href="{% url 'clientes:detalle' venta.cliente.pk %}"
                style="color:var(--clr-royal);">{{ venta.cliente }}</a>
         </dd>
-        <dt class="col-sm-3">Fecha</dt>
+        <dt class="col-sm-3">Fecha de compra</dt>
         <dd class="col-sm-9">{{ venta.fecha|date:"d/m/Y H:i" }}</dd>
     </dl>
 </div>
 
 <div class="erp-card">
-    <div class="erp-card-header">Líneas de detalle</div>
+    <div class="erp-card-header">Peluches y artículos comprados</div>
     <table class="erp-table">
         <thead>
             <tr>
-                <th>Producto</th><th>Precio unit.</th>
+                <th>Peluche o artículo</th><th>Precio por pieza</th>
                 <th>Cantidad</th><th>Subtotal</th>
             </tr>
         </thead>
@@ -51,7 +51,7 @@
             {% empty %}
             <tr>
                 <td colspan="4" style="text-align:center;
-                    color:var(--clr-muted);">Sin líneas de detalle.</td>
+                    color:var(--clr-muted);">Esta compra aún no tiene artículos registrados.</td>
             </tr>
             {% endfor %}
         </tbody>
