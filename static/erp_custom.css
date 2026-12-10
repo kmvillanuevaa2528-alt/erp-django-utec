@@ -354,3 +354,37 @@ html[data-bs-theme] .sidebar-menu .nav-header{ font-size:1rem; }
 html[data-bs-theme] :is(code,pre,kbd,.font-mono){
   font-family:'JetBrains Mono',Consolas,monospace;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   KENI PELUCHES · IDENTIDAD ROSA PASTEL
+   Propietaria: Kenia Marisol Villanueva Araiza
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --rojo:#D96C9D; --rojo-osc:#B95684; --oro:#E9A9C7;
+  --crema:#FFF7FB; --tinta:#69475A;
+  --display:'Playfair Display',Georgia,serif;
+  --cn-oro:#E9A9C7; --cn-rojo:#D96C9D; --cn-rojo-osc:#B95684;
+}
+.app-header.navbar{
+  background:linear-gradient(90deg,#D96C9D,#E9A9C7)!important;
+  border-bottom:3px solid #F7D8E6!important;
+  box-shadow:0 4px 16px rgba(185,86,132,.18)!important;
+}
+.app-header .nav-link,.app-header .navbar-nav .nav-link{color:#fff!important;}
+.app-header .nav-link:hover{color:#FFF0F6!important;}
+.app-header .btn-navbar{background:#B95684!important;color:#fff!important;border-color:#F7D8E6!important;}
+.app-sidebar{background:#69475A!important;border-right:2px solid #E9A9C7!important;}
+.sidebar-brand{background:#B95684!important;border-bottom:2px solid #E9A9C7!important;}
+.sidebar-brand .brand-link,.sidebar-brand .brand-text{color:#fff!important;}
+.sidebar-menu .nav-header{color:#F7D8E6!important;}
+.sidebar-menu .nav-link{color:rgba(255,247,251,.9)!important;}
+.sidebar-menu .nav-link:hover,.sidebar-menu .nav-link.active{background:#D96C9D!important;color:#fff!important;border-left:3px solid #F7D8E6;}
+.user-panel .info a{color:#FFF7FB!important;}
+.app-main{background:#FFF7FB!important;}
+.app-content-header h3,.app-content-header h1{color:#B95684!important;}
+.breadcrumb a,.app-main a:not(.btn):not(.nav-link):not(.dropdown-item){color:#B95684;}
+.card{border-top:3px solid #E9A9C7!important;box-shadow:0 2px 10px rgba(217,108,157,.10)!important;}
+.card:hover{box-shadow:0 8px 22px rgba(217,108,157,.18)!important;}
+.card-header{border-bottom:1px solid rgba(233,169,199,.55)!important;}
+.card-header h5,.card-header h3,.card-header .card-title{color:#B95684!important;}
+.btn-primary,.btn-danger,.btn-warning{background:#D96C9D!important;border-color:#E9A9C7!important;color:#fff!important;}
