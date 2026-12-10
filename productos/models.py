@@ -19,7 +19,7 @@ from proveedores.models import Proveedor
 
 
 class Categoria(models.Model):
-    """Categoría para clasificar productos del catálogo.
+    """Categoría para organizar peluches, coleccionables y artículos de regalo de KENI Peluches.
 
     Atributos:
         nombre:      Nombre único de la categoría.
@@ -59,13 +59,13 @@ class Producto(models.Model):
         max_digits=10,
         decimal_places=2,
         validators=[MinValueValidator(Decimal('0.00'))],
-        verbose_name='Precio ($)',
-        help_text='El precio no puede ser negativo.'
+        verbose_name='Precio de venta ($)',
+        help_text='Precio de venta al público. No puede ser negativo.'
     )
     stock     = models.IntegerField(
         default=0,
         validators=[MinValueValidator(0)],
-        verbose_name='Stock disponible'
+        verbose_name='Existencias de peluches'
     )
     categoria = models.ForeignKey(
         Categoria,
@@ -94,8 +94,8 @@ class Producto(models.Model):
         upload_to='productos/',
         null=True,
         blank=True,
-        verbose_name='Imagen del producto',
-        help_text='Formatos: JPEG, PNG, WEBP. Máximo 5 MB.',
+        verbose_name='Fotografía del peluche o artículo',
+        help_text='Agrega una fotografía para mostrar este peluche en el catálogo. Formatos: JPEG, PNG o WEBP. Máximo 5 MB.',
         validators=[validar_imagen_producto],   # ← agregar
     )
     class Meta:
