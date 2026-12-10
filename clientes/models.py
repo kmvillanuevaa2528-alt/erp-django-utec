@@ -4,7 +4,7 @@ from django.db import models
 
 
 class Cliente(models.Model):
-    """Representa a un cliente del sistema ERP.
+    """Representa a una persona que compra peluches o artículos de regalo en KENI Peluches.
 
     Atributos:
         nombre:   Nombre completo o razón social.
@@ -15,7 +15,7 @@ class Cliente(models.Model):
     """
 
     nombre   = models.CharField(
-        max_length=150, verbose_name='Nombre'
+        max_length=150, verbose_name='Nombre del cliente'
     )
     correo   = models.EmailField(
         unique=True, verbose_name='Correo electrónico'
@@ -24,10 +24,10 @@ class Cliente(models.Model):
         max_length=20, blank=True, verbose_name='Teléfono'
     )
     activo   = models.BooleanField(
-        default=True, verbose_name='Activo'
+        default=True, verbose_name='Cliente activo'
     )
     creado   = models.DateTimeField(
-        auto_now_add=True, verbose_name='Fecha de registro'
+        auto_now_add=True, verbose_name='Fecha de alta del cliente'
     )
 
     class Meta:
