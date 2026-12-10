@@ -1,0 +1,30 @@
+name: Resumen diario de inventario KENI
+
+on:
+  schedule:
+    # 08:10 America/Mexico_City (UTC-6)
+    - cron: '10 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resumen-stock:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ejecutar resumen diario de inventario
+        env:
+          REPORTE_DIARIO_TOKEN: ${{ secrets.REPORTE_DIARIO_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$REPORTE_DIARIO_TOKEN" ]]; then
+            echo "Falta configurar el secreto REPORTE_DIARIO_TOKEN en GitHub."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 90 \
+            --retry 2 --retry-delay 10 \
+            --request POST \
+            --header "Authorization: Bearer $REPORTE_DIARIO_TOKEN" \
+            --header "Content-Type: application/json" \
+            https://erp-django-utec-ib9f.onrender.com/api/interno/resumen-stock-diario/
