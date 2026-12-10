@@ -4,13 +4,13 @@
 
 {% block content %}
 <div class="erp-page-title">
-    <h2><i class="fas fa-users"></i> Clientes</h2>
+    <h2>🎀 Clientes de KENI Peluches</h2>
     <span style="margin-left:auto;color:var(--clr-muted);font-size:.85rem;">
         {{ page_obj.paginator.count }} cliente(s)
     </span>
     {% if user.is_authenticated %}
         <a href="{% url 'clientes:crear' %}" class="btn-erp-gold"
-           style="margin-left:1rem;">+ Nuevo</a>
+           style="margin-left:1rem;">+ Registrar cliente</a>
     {% endif %}
 </div>
 
@@ -19,7 +19,7 @@
     <thead>
         <tr>
             <th>#</th>
-            <th>Nombre</th>
+            <th>Nombre del cliente</th>
             <th>Correo</th>
             <th>Teléfono</th>
             <th>Estado</th>
@@ -73,6 +73,6 @@
 {% endif %}
 
 {% else %}
-<div class="erp-alert-info">No hay clientes registrados aún.</div>
+<div class="erp-alert-info">Aún no hay compradores registrados. Cuando alguien compre un peluche, podrás agregar sus datos aquí.</div>
 {% endif %}
 {% endblock %}
