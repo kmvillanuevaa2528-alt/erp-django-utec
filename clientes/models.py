@@ -15,7 +15,7 @@ class Cliente(models.Model):
     """
 
     nombre   = models.CharField(
-        max_length=150, verbose_name='Nombre del cliente'
+        max_length=150, verbose_name='Nombre'
     )
     correo   = models.EmailField(
         unique=True, verbose_name='Correo electrónico'
@@ -24,10 +24,10 @@ class Cliente(models.Model):
         max_length=20, blank=True, verbose_name='Teléfono'
     )
     activo   = models.BooleanField(
-        default=True, verbose_name='Cliente activo'
+        default=True, verbose_name='Activo'
     )
     creado   = models.DateTimeField(
-        auto_now_add=True, verbose_name='Fecha de alta del cliente'
+        auto_now_add=True, verbose_name='Fecha de registro'
     )
 
     class Meta:
