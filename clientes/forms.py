@@ -17,7 +17,7 @@ class ClienteForm(forms.ModelForm):
             'nombre': forms.TextInput(
                 attrs={
                     'class': 'erp-input',
-                    'placeholder': 'Nombre completo o razón social',
+                    'placeholder': 'Nombre de quien compra los peluches',
                 }
             ),
             'correo': forms.EmailInput(
@@ -46,7 +46,7 @@ class ClienteForm(forms.ModelForm):
 
         if consulta.exists():
             raise forms.ValidationError(
-                'Este correo ya existe.'
+                'Este correo ya está registrado para otro cliente.'
             )
 
         return correo
