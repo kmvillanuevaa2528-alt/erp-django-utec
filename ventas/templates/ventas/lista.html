@@ -4,10 +4,10 @@
 
 {% block content %}
 <div class="erp-page-title">
-    <h2>💰 Ventas</h2>
+    <h2>🧸 Ventas de KENI Peluches</h2>
     {% if user.is_authenticated %}
         <a href="{% url 'ventas:crear' %}"
-           class="btn-erp-gold ms-auto">+ Nueva venta</a>
+           class="btn-erp-gold ms-auto">+ Registrar compra</a>
     {% endif %}
 </div>
 
@@ -15,7 +15,7 @@
 <table class="erp-table">
     <thead>
         <tr>
-            <th>#</th><th>Cliente</th><th>Fecha</th><th>Total</th>
+            <th>Folio</th><th>Comprador</th><th>Fecha de compra</th><th>Total de la compra</th>
             {% if user.is_authenticated %}<th>Acciones</th>{% endif %}
         </tr>
     </thead>
@@ -61,6 +61,6 @@
 {% endif %}
 
 {% else %}
-<div class="erp-alert-info">No hay ventas registradas aún.</div>
+<div class="erp-alert-info">Todavía no hay ventas de peluches registradas.</div>
 {% endif %}
 {% endblock %}
