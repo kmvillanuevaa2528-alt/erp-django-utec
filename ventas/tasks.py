@@ -196,7 +196,7 @@ def _enviar_alerta_stock(productos_bajos: list, umbral: int) -> None:
     fecha  = timezone.now().strftime('%d/%m/%Y %H:%M')
 
     url_admin = (
-        'https://erp-django-utec.onrender.com/admin/productos/producto/'
+        f"{settings.SITE_URL.rstrip('/')}/admin/productos/producto/"
     )
 
     contexto = {
@@ -327,7 +327,7 @@ def _enviar_reporte_ventas(
         config:          Instancia de ConfiguracionERP.
     """
     url_admin = (
-        'https://erp-django-utec.onrender.com/admin/ventas/venta/'
+        f"{settings.SITE_URL.rstrip('/')}/admin/ventas/venta/"
     )
     fecha_str = fecha.strftime('%d/%m/%Y')
 
