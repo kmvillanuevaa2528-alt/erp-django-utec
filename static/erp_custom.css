@@ -388,3 +388,29 @@ html[data-bs-theme] :is(code,pre,kbd,.font-mono){
 .card-header{border-bottom:1px solid rgba(233,169,199,.55)!important;}
 .card-header h5,.card-header h3,.card-header .card-title{color:#B95684!important;}
 .btn-primary,.btn-danger,.btn-warning{background:#D96C9D!important;border-color:#E9A9C7!important;color:#fff!important;}
+
+
+/* KENI PELUCHES — fondo ilustrado en sitio y administrador */
+body::before{
+  background:
+    linear-gradient(rgba(255,247,251,.76),rgba(255,247,251,.82)),
+    url("/static/img/fondo_keni.svg") center/cover fixed no-repeat !important;
+}
+html[data-theme="dark"] body::before{
+  background:
+    linear-gradient(rgba(55,30,48,.76),rgba(55,30,48,.82)),
+    url("/static/img/fondo_keni.svg") center/cover fixed no-repeat !important;
+}
+.app-main,.content-wrapper{
+  background:
+    linear-gradient(rgba(255,247,251,.86),rgba(255,247,251,.9)),
+    url("/static/img/fondo_keni.svg") center/cover fixed no-repeat !important;
+}
+.app-sidebar{background:linear-gradient(180deg,#76536b,#51394d)!important;}
+.sidebar-brand{background:linear-gradient(90deg,#c65d8c,#e9a9c7)!important;}
+.sidebar-brand .brand-text{color:#fff!important;text-shadow:0 1px 3px #a34b73;}
+.app-header.navbar{background:linear-gradient(90deg,#c65d8c,#e9a9c7)!important;}
+.table thead th{background:#d96c9d!important;border-color:#f7d8e6!important;}
+.card,.erp-card,.erp-module-card{background-color:rgba(255,250,253,.94)!important;border-color:#efc4d8!important;}
+.card::before,.card::after,.erp-card::before,.erp-card::after{border-color:#e9a9c7!important;}
+.app-footer{background:#76536b!important;border-top-color:#e9a9c7!important;}
