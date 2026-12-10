@@ -2,12 +2,12 @@
 <html lang='es'>
 <head>
 <meta charset='utf-8'>
-<title>Factura {{ venta.pk|stringformat:'05d' }}</title>
+<title>Factura KENI {{ venta.pk|stringformat:'05d' }}</title>
 <style>
 @page {
     size: a4 portrait;
     margin: 3cm 1.8cm 2.5cm 1.8cm;
-    background-color: #FBF6EC;
+    background-color: #FFF7FB;
     @frame header_frame {
         -pdf-frame-content: header_content;
         left: 1.8cm; width: 17.4cm; top: 0.8cm; height: 2cm;
@@ -18,22 +18,22 @@
     }
 }
 body, td, th, span, div, p, b { font-family: Times-Roman; font-style: italic; }
-body { font-size: 10.5pt; color: #3B1F1A; }
-.hdr td { border-bottom: 2px solid #C9A227; padding: 4px; }
-.empresa { font-weight: bold; font-size: 17pt; color: #7A0A0A; }
-.chico { font-size: 9pt; color: #7A5C4A; }
-.banda td { background-color: #5E0B0B; color: #F6E7C1; padding: 12px; border-bottom: 3px solid #C9A227; }
-.titulo { font-weight: bold; font-size: 28pt; color: #E0B94A; }
-.datos td { border: 1px solid #E6D3A8; padding: 6px; background-color: #FFFDF7; }
-.datos td.lbl { background-color: #F1E2BF; font-weight: bold; color: #5E0B0B; }
-.prod th { background-color: #5E0B0B; color: #F6E7C1; padding: 7px; font-size: 10.5pt; border-bottom: 3px solid #C9A227; }
-.prod td { border-bottom: 1px solid #E6D3A8; padding: 7px; }
+body { font-size: 10.5pt; color: #69475A; }
+.hdr td { border-bottom: 2px solid #E9A9C7; padding: 4px; }
+.empresa { font-weight: bold; font-size: 18pt; color: #B95684; }
+.chico { font-size: 9pt; color: #8C647A; }
+.banda td { background-color: #B95684; color: #FFF7FB; padding: 12px; border-bottom: 3px solid #F7D8E6; }
+.titulo { font-weight: bold; font-size: 28pt; color: #FFF0F6; }
+.datos td { border: 1px solid #F0C9DA; padding: 6px; background-color: #FFFBFD; }
+.datos td.lbl { background-color: #FBE5EF; font-weight: bold; color: #A94F79; }
+.prod th { background-color: #D96C9D; color: #FFFFFF; padding: 7px; font-size: 10.5pt; border-bottom: 3px solid #F7D8E6; }
+.prod td { border-bottom: 1px solid #F0C9DA; padding: 7px; }
 .tot td { padding: 6px; }
-.tot td.lbl { background-color: #F1E2BF; font-weight: bold; color: #5E0B0B; border: 1px solid #E6D3A8; }
-.tot td.val { background-color: #FFFDF7; border: 1px solid #E6D3A8; }
-.tot td.fin { background-color: #5E0B0B; color: #F6E7C1; font-weight: bold; font-size: 13pt; border-top: 2px solid #C9A227; }
-.nota td { background-color: #FFFDF7; border-left: 4px solid #C9A227; padding: 9px; font-size: 9pt; color: #7A5C4A; }
-.pie td { background-color: #5E0B0B; color: #F6E7C1; font-size: 9pt; padding: 5px; }
+.tot td.lbl { background-color: #FBE5EF; font-weight: bold; color: #A94F79; border: 1px solid #F0C9DA; }
+.tot td.val { background-color: #FFFBFD; border: 1px solid #F0C9DA; }
+.tot td.fin { background-color: #B95684; color: #FFFFFF; font-weight: bold; font-size: 13pt; border-top: 2px solid #E9A9C7; }
+.nota td { background-color: #FFFBFD; border-left: 4px solid #E9A9C7; padding: 9px; font-size: 9pt; color: #8C647A; }
+.pie td { background-color: #76536B; color: #FFF7FB; font-size: 9pt; padding: 5px; }
 </style>
 </head>
 <body>
@@ -43,7 +43,8 @@ body { font-size: 10.5pt; color: #3B1F1A; }
     <tr>
       <td width='14%'>{% if logo_url %}<img src='{{ logo_url }}' height='36'>{% endif %}</td>
       <td>
-        <span class='empresa'>{{ config.nombre_empresa }}</span>
+        <span class='empresa'>{{ nombre_empresa }}</span><br>
+        <span class='chico'>Propietaria: {{ propietaria }}</span>
         {% if config.rfc %}<br><span class='chico'>RFC: {{ config.rfc }}</span>{% endif %}
       </td>
       <td align='right' class='chico'>
@@ -56,7 +57,7 @@ body { font-size: 10.5pt; color: #3B1F1A; }
 <div id='footer_content'>
   <table class='pie' width='100%'>
     <tr>
-      <td>{{ config.nombre_empresa }}</td>
+      <td>{{ nombre_empresa }} · {{ propietaria }}</td>
       <td align='right'>Página <pdf:pagenumber> de <pdf:pagecount></td>
     </tr>
   </table>
@@ -64,7 +65,7 @@ body { font-size: 10.5pt; color: #3B1F1A; }
 
 <table class='banda' width='100%'>
   <tr>
-    <td><span class='titulo'>Factura</span></td>
+    <td><span class='titulo'>Factura ♡</span></td>
     <td align='right'># {{ venta.pk|stringformat:'05d' }}<br>{{ venta.fecha|date:'d/m/Y' }}</td>
   </tr>
 </table>
@@ -132,8 +133,8 @@ body { font-size: 10.5pt; color: #3B1F1A; }
 <table class='nota' width='100%'>
   <tr>
     <td>
-      <b>Nota:</b> Este documento es una representación de la factura generada por
-      el sistema ERP Django de {{ config.nombre_empresa }}.
+      <b>Gracias por elegir KENI Peluches ♡</b><br>
+      Documento de venta emitido por {{ nombre_empresa }}.
       {% if config.rfc %}RFC: {{ config.rfc }}.{% endif %}
       Generado el {{ hoy|date:'d/m/Y' }}.
     </td>
