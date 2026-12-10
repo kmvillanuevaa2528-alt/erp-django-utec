@@ -39,5 +39,7 @@ class DetalleVentaForm(forms.ModelForm):
             ),
         }
         labels = {
-            'precio_unitario': 'Precio unitario ($)',
+            'producto': 'Peluche o artículo',
+            'cantidad': 'Cantidad de piezas',
+            'precio_unitario': 'Precio por pieza ($)',
         }
