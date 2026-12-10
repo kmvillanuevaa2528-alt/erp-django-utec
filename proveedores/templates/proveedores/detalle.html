@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="erp-page-title">
-    <h2>🏭 {{ proveedor.nombre }}</h2>
+    <h2>📦 Proveedor: {{ proveedor.nombre }}</h2>
     {% if user.is_authenticated %}
         <a href="{% url 'proveedores:editar' proveedor.pk %}"
            class="btn-erp-gold ms-auto">Editar</a>
@@ -12,7 +12,7 @@
 </div>
 
 <div class="erp-card">
-    <div class="erp-card-header">Datos del proveedor</div>
+    <div class="erp-card-header">Datos del proveedor comercial</div>
     <dl class="row" style="margin:0;">
         <dt class="col-sm-3">Contacto</dt>
         <dd class="col-sm-9">{{ proveedor.contacto|default:"—" }}</dd>
@@ -32,11 +32,11 @@
 </div>
 
 <div class="erp-card">
-    <div class="erp-card-header">Productos suministrados</div>
+    <div class="erp-card-header">Peluches y artículos que suministra</div>
     {% if productos %}
     <table class="erp-table">
         <thead>
-            <tr><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th></tr>
+            <tr><th>Peluche o artículo</th><th>Categoría</th><th>Precio de venta</th><th>Existencias</th></tr>
         </thead>
         <tbody>
             {% for prod in productos %}
@@ -53,7 +53,7 @@
         </tbody>
     </table>
     {% else %}
-    <p style="color:var(--clr-muted);">Sin productos asignados.</p>
+    <p style="color:var(--clr-muted);">Este proveedor todavía no tiene peluches o artículos asignados.</p>
     {% endif %}
 </div>
 
