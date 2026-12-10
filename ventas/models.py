@@ -39,7 +39,7 @@ class Venta(models.Model):
         verbose_name='Cliente'
     )
     fecha   = models.DateTimeField(
-        auto_now_add=True, verbose_name='Fecha de compra'
+        auto_now_add=True, verbose_name='Fecha'
     )
 
     class Meta:
@@ -93,7 +93,7 @@ class DetalleVenta(models.Model):
     precio_unitario = models.DecimalField(
         max_digits=10,
         decimal_places=2,
-        verbose_name='Precio unitario del peluche',
+        verbose_name='Precio unitario',
         help_text='Precio al momento de la venta (D-06).'
     )
 
@@ -147,8 +147,8 @@ class Pedido(models.Model):
     numero_pedido = models.CharField(
         max_length=20,
         unique=True,
-        verbose_name='Folio del pedido',
-        help_text='Folio único para identificar el pedido de peluches. Se conserva el formato actual del sistema.'
+        verbose_name='Número de pedido',
+        help_text='Formato sugerido: PED-YYYY-NNNN'
     )
     cliente       = models.ForeignKey(
         Cliente,
@@ -163,10 +163,10 @@ class Pedido(models.Model):
         verbose_name='Estado'
     )
     fecha_pedido  = models.DateTimeField(
-        auto_now_add=True, verbose_name='Fecha en que se realizó el pedido'
+        auto_now_add=True, verbose_name='Fecha del pedido'
     )
     fecha_entrega = models.DateField(
-        null=True, blank=True, verbose_name='Fecha estimada o acordada de entrega'
+        null=True, blank=True, verbose_name='Fecha de entrega'
     )
     # En la clase Pedido, reemplazar el campo total_pagado:
 
@@ -176,16 +176,16 @@ class Pedido(models.Model):
         null=True,
         blank=True,
         validators=[MinValueValidator(Decimal('0.00'))],  # ← agregar
-        verbose_name='Importe pagado por el pedido'
+        verbose_name='Total pagado'
     )
     # ventas/models.py — en la clase Pedido, agregar después de total_pagado:
 
     items_snapshot = models.JSONField(
         default=list,
         blank=True,
-        verbose_name='Detalle de peluches solicitados',
+        verbose_name='Snapshot de items del carrito',
         help_text=(
-            'Copia de los peluches y artículos seleccionados al crear el pedido. '
+            'Copia del carrito al momento de crear el pedido. '
             'Estructura: [{"producto_id": 1, "nombre": "...", '
             '"cantidad": 2, "precio": "500.00"}]'
         )
