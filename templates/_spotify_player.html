@@ -2,9 +2,9 @@
 <div id="spotify-player" data-turbo-permanent>
 
 <style>
-  #spotify-player{
+  #spotify-player{\n    --w:min(320px, calc(100vw - 56px));
     --w:min(320px, calc(100vw - 56px));
-    --g:#C9A227; --g2:#E8C547; --r:#8B0000; --rd:#3B0A0A;
+    --g:#F4B8D0; --g2:#FFE3EF; --r:#D96C9D; --rd:#76536B;
     --top:88px;
     font-family:'Inter','Segoe UI',sans-serif; font-style:normal;
   }
@@ -162,6 +162,20 @@
   @media (prefers-reduced-motion:reduce){
     #spotify-player *{animation:none !important; transition:none !important;}
   }
+
+  /* Identidad KENI: música rosa, lavanda y moños */
+  #spotify-player .sp-tab{background:linear-gradient(160deg,#ffe3ef,#e9a9c7 58%,#c65d8c);color:#76536b;border-color:#fff;}
+  #spotify-player .sp-card{background:linear-gradient(160deg,rgba(217,108,157,.97),rgba(118,83,107,.98));border-color:#f7d8e6;}
+  #spotify-player .sp-disc{border-color:#fff;background:radial-gradient(circle at center,#fff0f6 0 3px,#c65d8c 4px 6px,transparent 7px),repeating-radial-gradient(circle at center,#76536b 0 2px,#9a6684 2px 4px);}
+  #spotify-player .sp-seal{border-color:#ffe3ef;color:#ffe3ef;}
+  #spotify-player .sp-listbtn{background:linear-gradient(135deg,#ffe3ef,#f4b8d0);color:#76536b;border-color:#fff;}
+  #spotify-player .sp-list li.active{background:linear-gradient(90deg,rgba(255,227,239,.34),rgba(255,227,239,.1));border-color:#ffe3ef;}
+  #spotify-player .sp-cover{background:linear-gradient(135deg,#f4b8d0,#76536b);border-color:#ffe3ef;}
+  #spotify-player .sp-list li.active .sp-name{color:#ffe3ef;}
+  #spotify-player .sp-listwrap.open{border-top-color:rgba(255,227,239,.55);}
+  #spotify-player .sp-list::-webkit-scrollbar-thumb{background:#f4b8d0;}
+  #spotify-player .sp-list{scrollbar-color:#f4b8d0 transparent;}
+  #spotify-player .sp-tabtxt{letter-spacing:.16em;}
 </style>
 
 <!-- Pestaña independiente -->
