@@ -14,11 +14,11 @@ class ProveedorForm(forms.ModelForm):
         widgets = {
             'nombre':   forms.TextInput(
                 attrs={'class': 'erp-input',
-                       'placeholder': 'Nombre comercial'}
+                       'placeholder': 'Nombre de la tienda o distribuidor de peluches'}
             ),
             'contacto': forms.TextInput(
                 attrs={'class': 'erp-input',
-                       'placeholder': 'Nombre de la persona de contacto'}
+                       'placeholder': 'Nombre de quien atiende pedidos y compras'}
             ),
             'correo':   forms.EmailInput(
                 attrs={'class': 'erp-input'}
