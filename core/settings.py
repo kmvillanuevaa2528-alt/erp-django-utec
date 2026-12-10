@@ -162,11 +162,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # ── JAZZMIN — admin temático comida china ─────────────────────────────────
 JAZZMIN_SETTINGS = {
     # Identidad
-    'site_title':    'ERP Chinito',
-    'site_header':   'ERP Chinito',
-    'site_brand':    'ERP \u9f8d Chinito',
-    'welcome_sign':  'Bienvenido al sistema de gestión · \u6b61\u8fce',
-    "copyright": "Chinos S.A. de C.V. - Josue David Hernandez Mendoza",
+    'site_title':    'KENI Peluches',
+    'site_header':   'KENI Peluches',
+    'site_brand':    'KENI ♡ Peluches',
+    'welcome_sign':  'Bienvenida a KENI Peluches · Un mundo de ternura',
+    "copyright": "KENI Peluches - Kenia Marisol Villanueva Araiza",
     'site_icon':     None,
     'site_logo':     None,
 
@@ -265,15 +265,15 @@ JAZZMIN_UI_TWEAKS = {
     'footer_small_text':         False,
     'body_small_text':           False,
     'brand_small_text':          False,
-    'brand_colour':              'navbar-danger',
-    'accent':                    'accent-warning',
-    'navbar':                    'navbar-danger',
+    'brand_colour':              'navbar-pink',
+    'accent':                    'accent-light',
+    'navbar':                    'navbar-pink',
     'no_navbar_border':          False,
     'navbar_fixed':              True,
     'layout_boxed':              False,
     'footer_fixed':              False,
     'sidebar_fixed':             True,
-    'sidebar':                   'sidebar-dark-danger',
+    'sidebar':                   'sidebar-dark',
     'sidebar_nav_small_text':    False,
     'sidebar_disable_expand':    False,
     'sidebar_nav_child_indent':  True,
@@ -406,3 +406,7 @@ import os as _os
 CRON_TOKEN = _os.environ.get('CRON_TOKEN', '')
 
 REPORTE_DIARIO_HORA = _os.environ.get('REPORTE_DIARIO_HORA', '08:00')
+
+# Identidad comercial de la instalación
+NOMBRE_EMPRESA = 'KENI Peluches'
+PROPIETARIA_EMPRESA = 'Kenia Marisol Villanueva Araiza'
