@@ -3,14 +3,14 @@
 {% block nav_ventas %}active{% endblock %}
 
 {% block content %}
-<div class="erp-page-title"><h2>💰 Nueva venta</h2></div>
+<div class="erp-page-title"><h2>🧸 Registrar venta de peluches</h2></div>
 
 <form method="post">
     {% csrf_token %}
 
     <!-- Encabezado: cliente -->
     <div class="erp-card" style="max-width:640px;margin-bottom:1rem;">
-        <div class="erp-card-header">Cliente</div>
+        <div class="erp-card-header">Datos de quien compra</div>
         {% for field in venta_form %}
         <div class="mb-4" style="margin-top:.5rem;">
             <label class="erp-label">{{ field.label }}</label>
@@ -28,7 +28,7 @@
     <!-- Línea de detalle: producto + cantidad + precio -->
     <div class="erp-card" style="max-width:640px;margin-bottom:1rem;">
         <div class="erp-card-header" style="background:var(--clr-royal);">
-            Línea de producto
+            Peluches y artículos de la compra
         </div>
         {% for field in detalle_form %}
         <div class="mb-4" style="margin-top:.5rem;">
@@ -45,7 +45,7 @@
     </div>
 
     <div class="d-flex gap-2">
-        <button type="submit" class="btn-erp-gold">Registrar venta</button>
+        <button type="submit" class="btn-erp-gold">Confirmar venta</button>
         <a href="{% url 'ventas:lista' %}" class="btn-erp-primary">Cancelar</a>
     </div>
 </form>
