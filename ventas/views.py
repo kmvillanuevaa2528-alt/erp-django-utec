@@ -89,6 +89,8 @@ def venta_pdf(request, venta_id):
         'venta': venta,
         'config': config,
         'logo_url': _logo_url(config),
+        'nombre_empresa': getattr(settings, 'NOMBRE_EMPRESA', 'KENI Peluches'),
+        'propietaria': getattr(settings, 'PROPIETARIA_EMPRESA', 'Kenia Marisol Villanueva Araiza'),
         'hoy': timezone.localdate(),
         **calcular_totales(venta.total, config.iva_porcentaje),
     }
