@@ -26,7 +26,7 @@ from productos.models import Producto
 # ── Venta ─────────────────────────────────────────────────────────────────
 
 class Venta(models.Model):
-    """Encabezado de una venta interna.
+    """Registro de una compra de peluches o artículos de regalo realizada en KENI Peluches.
 
     El total no se almacena en la BD (D-04); se calcula
     sumando los subtotales de cada DetalleVenta asociado.
@@ -39,7 +39,7 @@ class Venta(models.Model):
         verbose_name='Cliente'
     )
     fecha   = models.DateTimeField(
-        auto_now_add=True, verbose_name='Fecha'
+        auto_now_add=True, verbose_name='Fecha de compra'
     )
 
     class Meta:
@@ -70,7 +70,7 @@ class Venta(models.Model):
 # ── DetalleVenta ───────────────────────────────────────────────────────────
 
 class DetalleVenta(models.Model):
-    """Línea de producto dentro de una venta.
+    """Peluche o artículo incluido en una venta.
 
     precio_unitario conserva el precio histórico del producto (D-06).
     """
@@ -93,7 +93,7 @@ class DetalleVenta(models.Model):
     precio_unitario = models.DecimalField(
         max_digits=10,
         decimal_places=2,
-        verbose_name='Precio unitario',
+        verbose_name='Precio unitario del peluche',
         help_text='Precio al momento de la venta (D-06).'
     )
 
@@ -139,16 +139,16 @@ class Pedido(models.Model):
     ESTADO_CHOICES = [
         ('pendiente',  'Pendiente de pago'),
         ('pagado',     'Pago confirmado'),
-        ('enviado',    'En camino'),
-        ('entregado',  'Entregado'),
+        ('enviado',    'En camino al cliente'),
+        ('entregado',  'Entregado al cliente'),
         ('cancelado',  'Cancelado'),
     ]
 
     numero_pedido = models.CharField(
         max_length=20,
         unique=True,
-        verbose_name='Número de pedido',
-        help_text='Formato sugerido: PED-YYYY-NNNN'
+        verbose_name='Folio del pedido',
+        help_text='Folio único para identificar el pedido de peluches. Se conserva el formato actual del sistema.'
     )
     cliente       = models.ForeignKey(
         Cliente,
@@ -163,10 +163,10 @@ class Pedido(models.Model):
         verbose_name='Estado'
     )
     fecha_pedido  = models.DateTimeField(
-        auto_now_add=True, verbose_name='Fecha del pedido'
+        auto_now_add=True, verbose_name='Fecha en que se realizó el pedido'
     )
     fecha_entrega = models.DateField(
-        null=True, blank=True, verbose_name='Fecha de entrega'
+        null=True, blank=True, verbose_name='Fecha estimada o acordada de entrega'
     )
     # En la clase Pedido, reemplazar el campo total_pagado:
 
@@ -176,16 +176,16 @@ class Pedido(models.Model):
         null=True,
         blank=True,
         validators=[MinValueValidator(Decimal('0.00'))],  # ← agregar
-        verbose_name='Total pagado'
+        verbose_name='Importe pagado por el pedido'
     )
     # ventas/models.py — en la clase Pedido, agregar después de total_pagado:
 
     items_snapshot = models.JSONField(
         default=list,
         blank=True,
-        verbose_name='Snapshot de items del carrito',
+        verbose_name='Detalle de peluches solicitados',
         help_text=(
-            'Copia del carrito al momento de crear el pedido. '
+            'Copia de los peluches y artículos seleccionados al crear el pedido. '
             'Estructura: [{"producto_id": 1, "nombre": "...", '
             '"cantidad": 2, "precio": "500.00"}]'
         )
