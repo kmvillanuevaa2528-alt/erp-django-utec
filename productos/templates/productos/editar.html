@@ -9,7 +9,7 @@
 
 <div class="erp-card" style="max-width:640px;">
     <div class="erp-card-header">Modificar datos</div>
-    <form method="post" style="margin-top:.5rem;">
+    <form method="post" enctype="multipart/form-data" style="margin-top:.5rem;">
         {% csrf_token %}
         {% for field in form %}
         <div class="mb-4">
@@ -31,3 +31,9 @@
     </form>
 </div>
 {% endblock %}
+
+{% if user.is_authenticated %}
+<td>
+    <a href="{% url 'clientes:editar' c.pk %}" class="btn-erp-primary btn-erp-sm">Editar</a>
+</td>
+{% endif %}

@@ -2,68 +2,175 @@
 {% block title %}Productos{% endblock %}
 {% block nav_productos %}active{% endblock %}
 
+{% block extra_css %}
+<style>
+    /* Alternar vista tarjetas / tabla */
+    [data-vista="cards"] .vista-tabla { display: none; }
+    [data-vista="tabla"] .vista-cards { display: none; }
+
+    .vista-switch { display: inline-flex; gap: .25rem; margin-left: 1rem; }
+    .vista-switch button {
+        background: var(--clr-surface); color: var(--clr-navy);
+        border: 1.5px solid var(--clr-gold); border-radius: 8px;
+        padding: .25rem .7rem; font-size: .8rem; font-weight: 600; cursor: pointer;
+    }
+    .vista-switch button.on { background: var(--clr-navy); color: #FFF; }
+
+    /* Tarjetas de producto */
+    .erp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 1.25rem;
+    }
+    .erp-prod {
+        background: var(--clr-surface);
+        border: 1px solid var(--clr-border);
+        border-top: 3px solid var(--clr-gold);
+        border-radius: 12px; overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        display: flex; flex-direction: column;
+        transition: transform .2s, box-shadow .2s;
+    }
+    .erp-prod:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .erp-prod-img {
+        height: 170px; background: var(--clr-cream);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 3.5rem; text-decoration: none; overflow: hidden;
+    }
+    .erp-prod-img img { width: 100%; height: 100%; object-fit: cover; }
+    .erp-prod-body { padding: .9rem 1rem 1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+    .erp-prod-nombre {
+        font-family: 'Playfair Display', serif; font-size: 1.05rem;
+        color: var(--clr-navy); text-decoration: none; font-weight: 700; line-height: 1.25;
+    }
+    [data-theme="dark"] .erp-prod-nombre { color: var(--clr-sky); }
+    .erp-prod-cat { font-size: .78rem; color: var(--clr-muted); text-transform: uppercase; letter-spacing: .06em; }
+    .erp-prod-pie { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .erp-prod-precio { font-weight: 700; font-size: 1.15rem; color: var(--clr-gold); }
+
+    /* Miniatura en la tabla */
+    .erp-thumb {
+        width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+        border: 2px solid var(--clr-gold); display: block;
+    }
+    .erp-thumb-vacia {
+        width: 44px; height: 44px; border-radius: 8px; background: var(--clr-cream);
+        border: 2px solid var(--clr-border);
+        display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="erp-page-title">
     <h2>📦 Productos</h2>
     <span style="margin-left:auto;color:var(--clr-muted);font-size:.85rem;">
         {{ page_obj.paginator.count }} producto(s)
     </span>
+    <div class="vista-switch">
+        <button type="button" id="btnCards" title="Ver como tarjetas">▦ Tarjetas</button>
+        <button type="button" id="btnTabla" title="Ver como tabla">☰ Tabla</button>
+    </div>
     {% if user.is_authenticated %}
-        <a href="{% url 'productos:crear' as ruta_w08 %}{{ ruta_w08 }}" class="btn-erp-gold">
-            + Nuevo producto
-        </a>
+        <a href="{% url 'productos:crear' %}" class="btn-erp-gold"
+           style="margin-left:1rem;">+ Nuevo</a>
     {% endif %}
 </div>
 
 {% if productos %}
-<table class="erp-table">
-    <thead>
-        <tr>
-            <th>#</th>
-            <th>Nombre</th>
-            <th>Categoría</th>
-            <th>Proveedor</th>
-            <th>Precio</th>
-            <th>Stock</th>
-            {% if user.is_authenticated %}<th>Acciones</th>{% endif %}
-        </tr>
-    </thead>
-    <tbody>
-        {% for p in productos %}
-        <tr>
-            <td><code>{{ p.pk }}</code></td>
-            <td>
-                <a href="{% url 'productos:detalle' p.pk %}"
-                   style="color:var(--clr-royal);font-weight:600;">
-                    {{ p.nombre }}
-                </a>
-            </td>
-            <td>{{ p.categoria }}</td>
-            <td>{{ p.proveedor|default:"—" }}</td>
-            <td style="font-weight:600;color:var(--clr-gold);">
-                ${{ p.precio }}
-            </td>
-            <td>
-                {% if p.stock < 5 %}
-                    <span class="badge-erp-inactive">{{ p.stock }}</span>
-                {% else %}
-                    <span class="badge-erp-active">{{ p.stock }}</span>
-                {% endif %}
-            </td>
-            {% if user.is_authenticated %}
-            <td>
-                <a href="{% url 'productos:editar' p.pk as ruta_w08 %}{{ ruta_w08 }}"
-                   class="btn-erp-primary btn-erp-sm">Editar</a>
-                <a href="{% url 'productos:eliminar' p.pk as ruta_w08 %}{{ ruta_w08 }}"
-                   class="btn-erp-danger btn-erp-sm">Eliminar</a>
-            </td>
-            {% endif %}
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div id="vistaWrap" data-vista="cards">
 
-<!-- Paginación -->
+    <!-- VISTA TARJETAS -->
+    <p style="margin:12px 0;"><a href="{% url 'productos:exportar_excel' %}" style="display:inline-block;background:#5E0B0B;color:#F6E7C1;border:2px solid #C9A227;padding:6px 14px;border-radius:6px;font-style:italic;text-decoration:none;">Exportar a Excel</a></p>
+<div class="vista-cards">
+        <div class="erp-grid">
+            {% for p in productos %}
+            <div class="erp-prod">
+                <a href="{% url 'productos:detalle' p.pk %}" class="erp-prod-img">
+                    {% if p.imagen %}
+                        <img src="{{ p.imagen.url }}" alt="{{ p.nombre }}" loading="lazy">
+                    {% else %}
+                        <span title="Sin imagen">🥡</span>
+                    {% endif %}
+                </a>
+                <div class="erp-prod-body">
+                    <a href="{% url 'productos:detalle' p.pk %}" class="erp-prod-nombre">{{ p.nombre }}</a>
+                    <span class="erp-prod-cat">{{ p.categoria|default:"Sin categoría" }}</span>
+                    <div class="erp-prod-pie">
+                        <span class="erp-prod-precio">${{ p.precio }}</span>
+                        {% if p.stock < 5 %}
+                            <span class="badge-erp-inactive">Stock {{ p.stock }}</span>
+                        {% else %}
+                            <span class="badge-erp-active">Stock {{ p.stock }}</span>
+                        {% endif %}
+                    </div>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'productos:editar' p.pk %}"
+                       class="btn-erp-primary btn-erp-sm"
+                       style="text-align:center;margin-top:.4rem;">Editar</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- VISTA TABLA -->
+    <div class="vista-tabla">
+        <table class="erp-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Foto</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Proveedor</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    {% if user.is_authenticated %}<th>Acciones</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in productos %}
+                <tr>
+                    <td><code>{{ p.pk }}</code></td>
+                    <td>
+                        {% if p.imagen %}
+                            <img src="{{ p.imagen.url }}" alt="{{ p.nombre }}" class="erp-thumb" loading="lazy">
+                        {% else %}
+                            <div class="erp-thumb-vacia">🥡</div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'productos:detalle' p.pk %}" class="erp-link">
+                            {{ p.nombre }}
+                        </a>
+                    </td>
+                    <td>{{ p.categoria|default:"—" }}</td>
+                    <td>{{ p.proveedor|default:"—" }}</td>
+                    <td style="font-weight:600;color:var(--clr-gold);">
+                        ${{ p.precio }}
+                    </td>
+                    <td>
+                        {% if p.stock < 5 %}
+                            <span class="badge-erp-inactive">{{ p.stock }}</span>
+                        {% else %}
+                            <span class="badge-erp-active">{{ p.stock }}</span>
+                        {% endif %}
+                    </td>
+                    {% if user.is_authenticated %}
+                    <td>
+                        <a href="{% url 'productos:editar' p.pk %}"
+                           class="btn-erp-primary btn-erp-sm">Editar</a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
 {% if is_paginated %}
 <div style="display:flex;gap:.5rem;justify-content:center;margin-top:1.5rem;">
     {% if page_obj.has_previous %}
@@ -83,4 +190,29 @@
 {% else %}
 <div class="erp-alert-info">No hay productos registrados aún.</div>
 {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    var wrap = document.getElementById('vistaWrap');
+    if (!wrap) return;
+    var bCards = document.getElementById('btnCards');
+    var bTabla = document.getElementById('btnTabla');
+
+    function aplicar(v) {
+        wrap.setAttribute('data-vista', v);
+        bCards.classList.toggle('on', v === 'cards');
+        bTabla.classList.toggle('on', v === 'tabla');
+        try { localStorage.setItem('erpVista', v); } catch (e) {}
+    }
+
+    var guardada = 'cards';
+    try { guardada = localStorage.getItem('erpVista') || 'cards'; } catch (e) {}
+    aplicar(guardada === 'tabla' ? 'tabla' : 'cards');
+
+    bCards.addEventListener('click', function () { aplicar('cards'); });
+    bTabla.addEventListener('click', function () { aplicar('tabla'); });
+})();
+</script>
 {% endblock %}

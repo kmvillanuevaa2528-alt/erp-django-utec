@@ -1,6 +1,6 @@
 # Diagrama Entidad-Relación — ERP Django
 ## Espiral 2 · Aprobado por: MC. Román Fernando López González
-## Fecha de aprobación: ___/___/_____
+## Fecha de aprobación: __09_/__OCT_/_2026____
 
 ```mermaid
 erDiagram
@@ -106,5 +106,3 @@ erDiagram
 |---|---|---|---|
 | Desarrollador | [Nombre] | | |
 | Asesor (PO) | MC. Román Fernando López González | | |
-'@
-[IO.File]::WriteAllText("$PWD\docs\diagramas\diagrama_er.md", $t, (New-Object Text.UTF8Encoding $false))

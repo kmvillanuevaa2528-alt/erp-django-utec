@@ -1,19 +1,3 @@
-"""
-URL configuration for core project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/4.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 # core/urls.py — agregar las rutas de API y token
 from django.contrib import admin
 from django.urls import path, include
@@ -47,5 +31,63 @@ urlpatterns = [
     path('proveedores/', include('proveedores.urls', namespace='proveedores')),
     path('productos/',   include('productos.urls',   namespace='productos')),
     path('ventas/',      include('ventas.urls',       namespace='ventas')),
+    path('catalogo/', include('catalogo.urls', namespace='catalogo')),
     path('reportes/',    include('reportes.urls',     namespace='reportes')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+# Archivos estáticos: habilitar para pruebas locales con DEBUG=False.
+if settings.DEBUG is False:
+    from django.views.static import serve
+
+    urlpatterns += [
+        path(
+            'static/<path:path>',
+            serve,
+            {
+                'document_root': str(settings.STATICFILES_DIRS[0]),
+            },
+        ),
+    ]
+
+from django.conf import settings
+from django.urls import re_path
+from django.views.static import serve
+
+urlpatterns += [
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+]
+from django.urls import re_path
+from django.views.static import serve
+from django.conf import settings
+
+urlpatterns += [
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+]
+
+
+# Ruta temporal para probar el reporte diario
+urlpatterns += [
+    path(
+        'prueba-reporte-ventas/',
+        views.probar_reporte_ventas,
+        name='probar_reporte_ventas',
+    ),
+]
+
+# Endpoint protegido para el reporte diario automático
+urlpatterns += [
+    path(
+        'api/interno/reporte-diario/',
+        views.ejecutar_reporte_diario,
+        name='ejecutar_reporte_diario',
+    ),
+]
+
+
+# Cron externo: reporte diario
+from django.urls import path as _path
+from ventas.views import cron_reporte_diario as _cron_reporte_diario
+urlpatterns += [_path('cron/reporte-diario/', _cron_reporte_diario)]
+
+from ventas.views import cron_reporte_programado as _cron_reporte_programado
+urlpatterns += [_path('cron/reporte-programado/', _cron_reporte_programado)]

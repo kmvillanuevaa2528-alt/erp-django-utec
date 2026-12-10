@@ -41,4 +41,3 @@ class DetalleVentaForm(forms.ModelForm):
         labels = {
             'precio_unitario': 'Precio unitario ($)',
         }
-

@@ -1,115 +1,54 @@
-# productos/views.py
-"""Vistas de la app productos — versión final (W07 + W08 + W09 + W11).
-
-W07: ListView y DetailView con select_related y paginación.
-W08: Create / Update / Delete con LoginRequiredMixin y mensajes flash.
-W09: ProductoDeleteView exige el permiso 'productos.delete_producto'.
-"""
-from django.contrib import messages
+# productos/views.py — actualizar el import al inicio:
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.contrib.auth.views import redirect_to_login
-from django.core.exceptions import PermissionDenied
+
+from django.views.generic import ListView, DetailView
+from .models import Producto
+from django.shortcuts import render
+
+def inicio(request):
+    return render(request, 'productos/index.html')
+
+class ProductoInicioView(ListView):
+    model = Producto
+    template_name = 'productos/index.html'
+    context_object_name = 'productos'
+    paginate_by = 20
+
+
+class ProductoListView(ListView):
+    model = Producto
+    template_name = 'productos/lista.html'
+    context_object_name = 'productos'
+    paginate_by = 20
+
+
+class ProductoDetailView(DetailView):
+    model = Producto
+    template_name = 'productos/detalle.html'
+    context_object_name = 'producto'
+
+    # productos/views.py — agregar los imports al inicio del archivo:
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import (
     CreateView, DeleteView, DetailView, ListView, UpdateView
 )
 
 from .forms import ProductoForm
-from .models import Producto
 
-import openpyxl
-from openpyxl.styles import Font, PatternFill, Alignment
-from django.http import HttpResponse
-from django.contrib.auth.decorators import login_required
-from .models import Producto
-
-
-@login_required
-def exportar_excel(request):
-    """Genera y descarga un libro de Excel (.xlsx) con el catálogo de productos."""
-    wb = openpyxl.Workbook()
-    ws = wb.active
-    ws.title = "Inventario ERP"
-
-    # Encabezados
-    headers = ["ID", "Nombre", "Categoría", "Proveedor", "Precio ($)", "Stock", "Estado"]
-    ws.append(headers)
-
-    # Aplicar estilos de encabezado (AzulERP)
-    header_font = Font(name="Arial", size=11, bold=True, color="FFFFFF")
-    header_fill = PatternFill(start_color="0A2342", end_color="0A2342", fill_type="solid")
-    
-    for col in range(1, len(headers) + 1):
-        cell = ws.cell(row=1, column=col)
-        cell.font = header_font
-        cell.fill = header_fill
-        cell.alignment = Alignment(horizontal="center")
-
-    # Filas de datos
-    productos = Producto.objects.select_related('categoria', 'proveedor').all()
-    for p in productos:
-        ws.append([
-            p.pk,
-            p.nombre,
-            p.categoria.nombre if p.categoria else "Sin categoría",
-            p.proveedor.nombre if p.proveedor else "Sin proveedor",
-            float(p.precio),
-            p.stock,
-            "Activo" if p.activo else "Inactivo"
-        ])
-
-    response = HttpResponse(
-        content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    )
-    response['Content-Disposition'] = 'attachment; filename="inventario_productos.xlsx"'
-    wb.save(response)
-    return response
-
-# ── W07: lectura ─────────────────────────────────────────────────────────────
-
-class ProductoListView(ListView):
-    """Lista paginada de productos activos."""
-
-    model               = Producto
-    template_name       = 'productos/lista.html'
-    context_object_name = 'productos'
-    paginate_by         = 20
-
-    def get_queryset(self):
-        """Devuelve productos activos con FKs pre-cargadas (evita N+1)."""
-        return (
-            Producto.objects
-            .select_related('categoria', 'proveedor')
-            .filter(activo=True)
-            .order_by('nombre')
-        )
-
-
-class ProductoDetailView(DetailView):
-    """Vista de detalle de un producto individual."""
-
-    model               = Producto
-    template_name       = 'productos/detalle.html'
-    context_object_name = 'producto'
-    pk_url_kwarg        = 'producto_id'
-
-    def get_queryset(self):
-        """Pre-carga FKs para evitar queries adicionales en el template."""
-        return Producto.objects.select_related('categoria', 'proveedor')
-
-
-# ── W08: escritura ───────────────────────────────────────────────────────────
 
 class ProductoCreateView(LoginRequiredMixin, CreateView):
     """Formulario para crear un nuevo producto.
 
+    LoginRequiredMixin PRIMERO en la herencia (obligatorio).
     Redirige a /accounts/login/ si el usuario no está autenticado.
     """
 
     model         = Producto
     form_class    = ProductoForm
     template_name = 'productos/crear.html'
-    success_url   = reverse_lazy('productos:lista')
+    success_url   = reverse_lazy('productos:lista')  # reverse_lazy (no reverse)
 
     def form_valid(self, form):
         """Agrega mensaje flash de éxito al guardar."""
@@ -139,30 +78,67 @@ class ProductoUpdateView(LoginRequiredMixin, UpdateView):
         return response
 
 
-# ── W09: borrado con permiso ─────────────────────────────────────────────────
+# Reemplazar la clase ProductoDeleteView:
+
 
 class ProductoDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
-    """Confirmación y borrado de un producto.
-
-    Requiere permiso 'productos.delete_producto'.
-    Sin login: redirige al login. Con login pero sin permiso: HTTP 403.
-    """
-
-    model               = Producto
-    template_name       = 'productos/eliminar.html'
-    pk_url_kwarg        = 'producto_id'
-    success_url         = reverse_lazy('productos:lista')
+    model = Producto
+    template_name = 'productos/eliminar.html'
+    pk_url_kwarg = 'producto_id'
+    success_url = reverse_lazy('productos:lista')
     permission_required = 'productos.delete_producto'
-    raise_exception     = True
-
-    def handle_no_permission(self):
-        """Sin login → redirige al login. Con login pero sin permiso → 403."""
-        if not self.request.user.is_authenticated:
-            return redirect_to_login(self.request.get_full_path())
-        raise PermissionDenied
+   
 
     def form_valid(self, form):
-        nombre   = self.object.nombre
+        nombre = self.object.nombre
         response = super().form_valid(form)
         messages.success(self.request, f'Producto "{nombre}" eliminado.')
         return response
+
+# ── Exportación a Excel (W12) ─────────────────────────────────────
+from django.contrib.auth.decorators import login_required as _login_required
+from django.http import HttpResponse as _HttpResponse
+from openpyxl import Workbook as _Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.utils import get_column_letter
+from .models import Producto as _Producto
+
+
+@_login_required
+def exportar_excel(request):
+    wb = _Workbook()
+    ws = wb.active
+    ws.title = 'Productos'
+    ws.append(['ID', 'Nombre', 'Categoria', 'Precio', 'Stock'])
+    for p in _Producto.objects.select_related('categoria').order_by('nombre'):
+        ws.append([
+            p.pk,
+            p.nombre,
+            p.categoria.nombre if p.categoria else '',
+            float(p.precio),
+            p.stock,
+        ])
+
+    relleno = PatternFill('solid', start_color='5E0B0B')
+    for celda in ws[1]:
+        celda.font = Font(bold=True, color='F6E7C1')
+        celda.fill = relleno
+        celda.alignment = Alignment(horizontal='center')
+
+    for fila in ws.iter_rows(min_row=2, min_col=4, max_col=4):
+        for celda in fila:
+            celda.number_format = '$#,##0.00'
+
+    ws.freeze_panes = 'A2'
+    ws.auto_filter.ref = ws.dimensions
+
+    for i, columna in enumerate(ws.columns, start=1):
+        ancho = max(len(str(c.value)) if c.value is not None else 0 for c in columna)
+        ws.column_dimensions[get_column_letter(i)].width = min(ancho + 3, 50)
+
+    response = _HttpResponse(
+        content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    )
+    response['Content-Disposition'] = 'attachment; filename="productos.xlsx"'
+    wb.save(response)
+    return response

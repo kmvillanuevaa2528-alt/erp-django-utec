@@ -1,6 +1,3 @@
-from django.shortcuts import render
-
-# Create your views here.
 # reportes/views.py
 """Vistas de la app reportes — W02 (placeholder)."""
 from django.shortcuts import render
@@ -14,3 +11,4 @@ def index(request):
         'espiral': 'Espiral 7 · W19',
     }
     return render(request, 'reportes/index.html', context)
+

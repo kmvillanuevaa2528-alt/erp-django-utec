@@ -1,61 +1,144 @@
-{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='utf-8'>
+<title>Factura {{ venta.pk|stringformat:'05d' }}</title>
+<style>
+@page {
+    size: a4 portrait;
+    margin: 3cm 1.8cm 2.5cm 1.8cm;
+    background-color: #FBF6EC;
+    @frame header_frame {
+        -pdf-frame-content: header_content;
+        left: 1.8cm; width: 17.4cm; top: 0.8cm; height: 2cm;
+    }
+    @frame footer_frame {
+        -pdf-frame-content: footer_content;
+        left: 1.8cm; width: 17.4cm; top: 27.6cm; height: 1cm;
+    }
+}
+body, td, th, span, div, p, b { font-family: Times-Roman; font-style: italic; }
+body { font-size: 10.5pt; color: #3B1F1A; }
+.hdr td { border-bottom: 2px solid #C9A227; padding: 4px; }
+.empresa { font-weight: bold; font-size: 17pt; color: #7A0A0A; }
+.chico { font-size: 9pt; color: #7A5C4A; }
+.banda td { background-color: #5E0B0B; color: #F6E7C1; padding: 12px; border-bottom: 3px solid #C9A227; }
+.titulo { font-weight: bold; font-size: 28pt; color: #E0B94A; }
+.datos td { border: 1px solid #E6D3A8; padding: 6px; background-color: #FFFDF7; }
+.datos td.lbl { background-color: #F1E2BF; font-weight: bold; color: #5E0B0B; }
+.prod th { background-color: #5E0B0B; color: #F6E7C1; padding: 7px; font-size: 10.5pt; border-bottom: 3px solid #C9A227; }
+.prod td { border-bottom: 1px solid #E6D3A8; padding: 7px; }
+.tot td { padding: 6px; }
+.tot td.lbl { background-color: #F1E2BF; font-weight: bold; color: #5E0B0B; border: 1px solid #E6D3A8; }
+.tot td.val { background-color: #FFFDF7; border: 1px solid #E6D3A8; }
+.tot td.fin { background-color: #5E0B0B; color: #F6E7C1; font-weight: bold; font-size: 13pt; border-top: 2px solid #C9A227; }
+.nota td { background-color: #FFFDF7; border-left: 4px solid #C9A227; padding: 9px; font-size: 9pt; color: #7A5C4A; }
+.pie td { background-color: #5E0B0B; color: #F6E7C1; font-size: 9pt; padding: 5px; }
+</style>
+</head>
+<body>
 
-{% block title %}Productos{% endblock %}
-
-{% block content %}
-<div class="container mt-4">
-
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Productos</h2>
-
-        <div>
-            <!-- Botón de exportación Excel (Paso 4B de la guía W12) -->
-            <a href="{% url 'productos:exportar_excel' %}" class="btn btn-success me-2">
-                <i class="bi bi-file-earmark-excel"></i> Exportar a Excel
-            </a>
-
-            <a href="{% url 'productos:crear' %}" class="btn btn-primary">
-                <i class="bi bi-plus-lg"></i> Nuevo producto
-            </a>
-        </div>
-    </div>
-
-    <table class="table table-striped table-hover">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Categoría</th>
-                <th>Proveedor</th>
-                <th class="text-end">Precio</th>
-                <th class="text-end">Stock</th>
-                <th>Estado</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for p in productos %}
-            <tr>
-                <td>{{ p.pk }}</td>
-                <td>{{ p.nombre }}</td>
-                <td>{{ p.categoria.nombre|default:"Sin categoría" }}</td>
-                <td>{{ p.proveedor.nombre|default:"Sin proveedor" }}</td>
-                <td class="text-end">${{ p.precio }}</td>
-                <td class="text-end">{{ p.stock }}</td>
-                <td>
-                    {% if p.activo %}
-                        <span class="badge bg-success">Activo</span>
-                    {% else %}
-                        <span class="badge bg-secondary">Inactivo</span>
-                    {% endif %}
-                </td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="7" class="text-center">No hay productos registrados.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
+<div id='header_content'>
+  <table class='hdr' width='100%'>
+    <tr>
+      <td width='14%'>{% if logo_url %}<img src='{{ logo_url }}' height='36'>{% endif %}</td>
+      <td>
+        <span class='empresa'>{{ config.nombre_empresa }}</span>
+        {% if config.rfc %}<br><span class='chico'>RFC: {{ config.rfc }}</span>{% endif %}
+      </td>
+      <td align='right' class='chico'>
+        Factura # {{ venta.pk|stringformat:'05d' }}<br>{{ venta.fecha|date:'d/m/Y' }}
+      </td>
+    </tr>
+  </table>
 </div>
-{% endblock %}
+
+<div id='footer_content'>
+  <table class='pie' width='100%'>
+    <tr>
+      <td>{{ config.nombre_empresa }}</td>
+      <td align='right'>Página <pdf:pagenumber> de <pdf:pagecount></td>
+    </tr>
+  </table>
+</div>
+
+<table class='banda' width='100%'>
+  <tr>
+    <td><span class='titulo'>Factura</span></td>
+    <td align='right'># {{ venta.pk|stringformat:'05d' }}<br>{{ venta.fecha|date:'d/m/Y' }}</td>
+  </tr>
+</table>
+<br>
+
+<table class='datos' width='100%'>
+  <tr>
+    <td class='lbl' width='18%'>Cliente</td><td width='32%'>{{ venta.cliente.nombre }}</td>
+    <td class='lbl' width='18%'>Correo</td><td width='32%'>{{ venta.cliente.correo }}</td>
+  </tr>
+  <tr>
+    <td class='lbl'>Teléfono</td><td>{{ venta.cliente.telefono|default:'-' }}</td>
+    <td class='lbl'>Moneda</td><td>{{ config.moneda }}</td>
+  </tr>
+  <tr>
+    <td class='lbl'>Fecha de emisión</td><td>{{ venta.fecha|date:'d/m/Y' }}</td>
+    <td class='lbl'>IVA</td><td>{{ config.iva_porcentaje }}%</td>
+  </tr>
+</table>
+<br>
+
+<table class='prod' width='100%' repeat='1'>
+  <tr>
+    <th width='6%' align='left'>#</th>
+    <th width='42%' align='left'>Producto</th>
+    <th width='18%' align='right'>Precio unit.</th>
+    <th width='12%' align='right'>Cant.</th>
+    <th width='22%' align='right'>Subtotal</th>
+  </tr>
+  {% for detalle in venta.detalles.all %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ detalle.producto.nombre }}</td>
+    <td align='right'>${{ detalle.precio_unitario }}</td>
+    <td align='right'>{{ detalle.cantidad }}</td>
+    <td align='right'>${{ detalle.subtotal }}</td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan='5' align='center'>Sin líneas de detalle registradas.</td>
+  </tr>
+  {% endfor %}
+</table>
+<br>
+
+<table class='tot' width='100%'>
+  <tr>
+    <td width='55%'></td>
+    <td class='lbl' width='25%'>Subtotal (sin IVA)</td>
+    <td class='val' width='20%' align='right'>${{ subtotal }}</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td class='lbl'>IVA ({{ config.iva_porcentaje }}%)</td>
+    <td class='val' align='right'>${{ iva }}</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td class='fin'>Total</td>
+    <td class='fin' align='right'>${{ total_con_iva }}</td>
+  </tr>
+</table>
+<br>
+
+<table class='nota' width='100%'>
+  <tr>
+    <td>
+      <b>Nota:</b> Este documento es una representación de la factura generada por
+      el sistema ERP Django de {{ config.nombre_empresa }}.
+      {% if config.rfc %}RFC: {{ config.rfc }}.{% endif %}
+      Generado el {{ hoy|date:'d/m/Y' }}.
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

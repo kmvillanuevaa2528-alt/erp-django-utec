@@ -5,15 +5,15 @@
 <div class="text-center py-4">
     <h1 style="font-family:'Playfair Display',serif;
                color:var(--clr-navy);font-size:2.2rem;">
-        📦 ERP Django
+        📦 Chinos S.A. de C.V.
     </h1>
     <p style="color:var(--clr-muted);font-size:1.05rem;">
-        Sistema de gestión empresarial · UTEC Celaya · Espiral 1 W02
+        Sistema de gestión empresarial
     </p>
     <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
-        <span class="badge-erp-gold">Django 4.2 LTS</span>
-        <span class="badge-erp-gold">Python 3.11</span>
-        <span class="badge-erp-gold">Fable 5 AzulERP</span>
+        <span class="badge-erp-gold">Inventario</span>
+        <span class="badge-erp-gold">Ventas</span>
+        <span class="badge-erp-gold">Reportes</span>
     </div>
 </div>
 
@@ -21,7 +21,7 @@
     {% for m in modulos %}
     <div class="col-md-4">
         <div class="erp-card text-center"
-             style="cursor:pointer;" onclick="window.location='{{ m.url }}'">
+             style="cursor:pointer;" onclick="Turbo.visit('{{ m.url }}')">
             <div style="font-size:2rem;margin-bottom:.4rem;">{{ m.icono }}</div>
             <strong style="color:var(--clr-navy);">{{ m.nombre }}</strong>
             <p style="color:var(--clr-muted);font-size:.85rem;margin:.3rem 0 0;">
@@ -31,4 +31,6 @@
     </div>
     {% endfor %}
 </div>
+
+
 {% endblock %}

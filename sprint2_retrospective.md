@@ -1,7 +1,7 @@
 # Sprint 2 Retrospective — ERP Django
 ## Semanas W07–W09 · Espiral 3: CRUD Web y Autenticación
 
-**Fecha:** _28__/__11_/__2026___
+**Fecha:** 21___/oct___/_26____
 
 ## ¿Qué funcionó bien? (Keep)
 1. select_related() en W07 evitó queries N+1 desde el inicio.

@@ -7,8 +7,8 @@
 | **Nombre del ciclo** | CRUD Web y Autenticación |
 | **Semanas** | W07 – W09 |
 | **Fecha de inicio** | ___/___/_____ |
-| **Fecha de cierre** | ___/___/_____ |
-| **Responsable** | [Nombre del estudiante] |
+| **Fecha de cierre** | __21_/_oct__/___26__ |
+| **Responsable** | [josue david hernandez mendoza] |
 | **Asesor** | MC. Román Fernando López González |
 
 ## 1. Objetivo del ciclo

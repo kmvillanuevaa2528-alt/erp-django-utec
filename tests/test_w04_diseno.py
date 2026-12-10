@@ -1,3 +1,15 @@
+"""Suite de pruebas W04 — Artefactos de diseño del modelo ER.
+
+Verifica que los documentos de diseño existen y tienen contenido mínimo.
+No se prueban modelos Django (aún no existen — eso es W05).
+
+Ejecutar con:
+    python manage.py test tests.test_w04_diseno --verbosity=2
+
+Resultado esperado:
+    Ran 8 tests in X.XXXs
+    OK
+"""
 from pathlib import Path
 
 from django.conf import settings

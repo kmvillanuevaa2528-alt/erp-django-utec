@@ -1,42 +1,38 @@
-FROM python:3.11-slim-bookworm AS base
 
+# Imagen base: Python 3.11 mínima
+FROM python:3.11-slim
+
+# Variables de entorno
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PORT=8000
 
-FROM base AS system-deps
+# Directorio de trabajo
+WORKDIR /app
 
+# Dependencias del sistema
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libpango-1.0-0 \
-    libpangoft2-1.0-0 \
-    libpangocairo-1.0-0 \
-    libcairo2 \
-    libcairo-gobject2 \
-    libgdk-pixbuf-2.0-0 \
-    libffi-dev \
-    shared-mime-info \
-    fonts-liberation \
-    fonts-dejavu-core \
-    libjpeg62-turbo-dev \
-    libpng-dev \
-    libwebp-dev \
-    zlib1g-dev \
-    libpq-dev \
-    gcc \
-    curl \
- && rm -rf /var/lib/apt/lists/*
+    libpq-dev gcc \
+    && rm -rf /var/lib/apt/lists/*
 
-FROM system-deps AS python-deps
-
-WORKDIR /app
+# Dependencias Python
 COPY requirements.txt .
-RUN pip install --upgrade pip \
- && pip install --no-cache-dir -r requirements.txt
 
-FROM python-deps AS app
+RUN python -m pip install --no-cache-dir --upgrade pip \
+    && python -m pip install --no-cache-dir -r requirements.txt \
+    && python -m pip install --no-cache-dir Pillow==12.3.0 \
+    && python -c "import PIL; from PIL import Image; print('Pillow OK:', PIL.__version__)"
 
-WORKDIR /app
+# Copiar proyecto
 COPY . .
-RUN chmod +x docker-entrypoint.sh
 
-RUN chmod +x /app/docker-entrypoint.sh
-ENTRYPOINT ["/app/docker-entrypoint.sh"]
+# Archivos estáticos
+RUN python manage.py collectstatic --no-input \
+    --settings=core.settings \
+    || echo "collectstatic con settings base"
+
+# Puerto
+EXPOSE 8000
+
+# Migraciones + validación del administrador + Gunicorn
+CMD ["sh", "-c", "python -m pip show Pillow && python manage.py migrate --no-input && python -c \"import os,sys; keys=['DJANGO_SUPERUSER_USERNAME','DJANGO_SUPERUSER_EMAIL','DJANGO_SUPERUSER_PASSWORD']; missing=[k for k in keys if not os.environ.get(k,'').strip()]; print('Variables de administrador faltantes:', missing); sys.exit(1) if missing else None\" && python manage.py shell -c \"import os; from django.contrib.auth import get_user_model; User=get_user_model(); username=os.environ['DJANGO_SUPERUSER_USERNAME'].strip(); email=os.environ['DJANGO_SUPERUSER_EMAIL'].strip(); password=os.environ['DJANGO_SUPERUSER_PASSWORD'].strip(); user,created=User.objects.get_or_create(username=username, defaults={'email':email}); user.email=email; user.is_staff=True; user.is_superuser=True; user.set_password(password); user.save(); print('Administrador configurado:', username)\" && gunicorn core.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120 --log-file -"]
