@@ -4,7 +4,7 @@ from django.db import models
 
 
 class Proveedor(models.Model):
-    """Representa a un proveedor de mercancía.
+    """Representa a un proveedor de peluches, accesorios, empaques o artículos de regalo para KENI Peluches.
 
     Atributos:
         nombre:   Nombre comercial o razón social.
@@ -16,10 +16,10 @@ class Proveedor(models.Model):
     """
 
     nombre   = models.CharField(
-        max_length=150, verbose_name='Nombre'
+        max_length=150, verbose_name='Nombre del proveedor'
     )
     contacto = models.CharField(
-        max_length=100, blank=True, verbose_name='Persona de contacto'
+        max_length=100, blank=True, verbose_name='Representante o contacto comercial'
     )
     correo   = models.EmailField(
         unique=True, verbose_name='Correo electrónico'
@@ -28,10 +28,10 @@ class Proveedor(models.Model):
         max_length=20, blank=True, verbose_name='Teléfono'
     )
     activo   = models.BooleanField(
-        default=True, verbose_name='Activo'
+        default=True, verbose_name='Proveedor activo'
     )
     creado   = models.DateTimeField(
-        auto_now_add=True, verbose_name='Fecha de registro'
+        auto_now_add=True, verbose_name='Fecha de alta del proveedor'
     )
 
     class Meta:
