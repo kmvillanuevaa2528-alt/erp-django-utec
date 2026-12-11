@@ -98,7 +98,12 @@ def enviar_confirmacion_pedido(self, pedido_id: int) -> dict:
     )
 
     # ── Construir el correo ────────────────────────────────────────────
-    correo_destino = pedido.cliente.correo
+    # Destinatario fijo opcional para confirmaciones; si no se configura,
+    # se conserva el correo registrado en el cliente.
+    correo_destino = (
+        getattr(settings, 'PEDIDOS_EMAIL_DESTINO', '').strip()
+        or pedido.cliente.correo
+    )
     correo_origen  = settings.DEFAULT_FROM_EMAIL
 
     mensaje = EmailMultiAlternatives(
