@@ -247,6 +247,10 @@ ADMINS = [
     ('Admin ERP', env('ADMIN_EMAIL', default='admin@erp-django.com')),
 ]
 
+# Destinatario fijo opcional para las confirmaciones de pedidos.
+# Si queda vacío, se usa el correo del cliente.
+PEDIDOS_EMAIL_DESTINO = env('PEDIDOS_EMAIL_DESTINO', default='').strip()
+
 # Configuración de django-anymail (SendGrid)
 SENDGRID_API_KEY = env('SENDGRID_API_KEY', default='').strip()
 ANYMAIL = {
